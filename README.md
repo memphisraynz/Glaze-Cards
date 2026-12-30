@@ -8,9 +8,13 @@ Colourful cards for Home Assistant dashboards: rooms, cameras, people and weathe
 
 ## Install
 
-1. In HACS (the Marketplace in Home Assistant 2026.11 and later), open the three-dot menu and choose **Custom repositories**.
-2. Add `https://github.com/memphisraynz/Glaze-Cards` with the type **Dashboard**.
-3. Download **Glaze Cards**, then reload the page.
+1. In Home Assistant (2026.11 or later), go to **Settings > Marketplace** and select **Add from link**.
+2. Enter `https://github.com/memphisraynz/Glaze-Cards` and select **Add**.
+3. Open **Glaze Cards**, select **Install**, then reload the page.
+
+On older versions, use HACS: three-dot menu, **Custom repositories**, type **Dashboard**.
+
+To be offered beta updates, enable the repository's **Pre-release** entity under **Settings > Devices & services > Marketplace**, then turn it on.
 
 To install by hand, copy `dist/Glaze-Cards.js` to `config/www/` and add `/local/Glaze-Cards.js` as a **JavaScript module** under dashboard resources.
 
