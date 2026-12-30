@@ -1,0 +1,21 @@
+{
+  "name": "glaze-cards",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "type": "module",
+  "description": "Colourful dashboard cards for Home Assistant: rooms, cameras, people and weather",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "eslint src scripts test && prettier --check src scripts test",
+    "format": "prettier --write src scripts test",
+    "test": "node test/run.mjs"
+  },
+  "devDependencies": {
+    "@mdi/font": "^7.4.47",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
+  },
+  "license": "MIT"
+}

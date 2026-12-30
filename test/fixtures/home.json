@@ -1,0 +1,301 @@
+{
+  "config": {
+    "type": "custom:glaze-home-card",
+    "weather": "weather.home_hourly",
+    "gate": "cover.gate",
+    "pump": "switch.pump",
+    "rain": "sensor.rain_today",
+    "bins": {
+      "recycle": "sensor.bin_recycling",
+      "garden": "sensor.bin_garden"
+    },
+    "washer": {
+      "show": "input_boolean.washing_machine_visible",
+      "entity": "select.washer_state"
+    },
+    "announce": {
+      "message": "input_text.tts_message",
+      "voice": "input_select.tts_voice",
+      "volume": "input_number.tts_volume",
+      "script": "script.announce"
+    },
+    "rooms": [
+      {
+        "id": "living",
+        "name": "Living Room",
+        "color": "teal",
+        "fan": "fan.living",
+        "light": "light.living",
+        "ac": "climate.living"
+      },
+      {
+        "id": "main",
+        "name": "Main Bedroom",
+        "color": "plum",
+        "fan": "fan.bedroom",
+        "fan_icon": "mdi:fan",
+        "light": "light.bedroom",
+        "ac": "climate.bedroom"
+      },
+      {
+        "id": "kids",
+        "name": "Sam & Alexs",
+        "color": "green",
+        "fan": "fan.kids",
+        "light": "light.kids",
+        "wake": "input_datetime.wake_up",
+        "toggles": [
+          {
+            "entity": "light.kids_leds",
+            "name": "LEDs",
+            "icon": "mdi:led-strip-variant"
+          },
+          {
+            "entity": "input_boolean.night_light",
+            "name": "Night",
+            "icon": "mdi:weather-night",
+            "popup_only": true
+          }
+        ]
+      },
+      {
+        "id": "play",
+        "name": "Play Room",
+        "color": "amber",
+        "fan": "fan.play",
+        "light": "light.play",
+        "toggles": [
+          {
+            "entity": "light.cloud",
+            "name": "Cloud",
+            "icon": "mdi:cloud"
+          }
+        ]
+      },
+      {
+        "id": "bath",
+        "name": "Bathroom",
+        "color": "blue",
+        "light": "light.bathroom"
+      }
+    ]
+  },
+  "states": {
+    "input_select.tts_voice": {
+      "entity_id": "input_select.tts_voice",
+      "state": "en_Voice 1",
+      "attributes": {
+        "friendly_name": "Tts voice",
+        "options": ["en_Voice 1", "en_Voice 2"]
+      }
+    },
+    "input_number.tts_volume": {
+      "entity_id": "input_number.tts_volume",
+      "state": "1.0",
+      "attributes": {
+        "min": 0.1,
+        "max": 1,
+        "friendly_name": "Tts volume"
+      }
+    },
+    "input_boolean.night_light": {
+      "entity_id": "input_boolean.night_light",
+      "state": "off",
+      "attributes": {
+        "friendly_name": "Night light"
+      }
+    },
+    "input_boolean.washing_machine_visible": {
+      "entity_id": "input_boolean.washing_machine_visible",
+      "state": "off",
+      "attributes": {
+        "friendly_name": "Washing machine visible"
+      }
+    },
+    "sensor.bin_garden": {
+      "entity_id": "sensor.bin_garden",
+      "state": "off",
+      "attributes": {
+        "friendly_name": "Bin garden"
+      }
+    },
+    "sensor.bin_recycling": {
+      "entity_id": "sensor.bin_recycling",
+      "state": "off",
+      "attributes": {
+        "friendly_name": "Bin recycling"
+      }
+    },
+    "input_text.tts_message": {
+      "entity_id": "input_text.tts_message",
+      "state": "",
+      "attributes": {
+        "min": 0,
+        "max": 100,
+        "friendly_name": "Tts message"
+      }
+    },
+    "input_datetime.wake_up": {
+      "entity_id": "input_datetime.wake_up",
+      "state": "06:30:00",
+      "attributes": {
+        "friendly_name": "Wake up"
+      }
+    },
+    "cover.gate": {
+      "entity_id": "cover.gate",
+      "state": "closed",
+      "attributes": {
+        "friendly_name": "Gate"
+      }
+    },
+    "sensor.rain_today": {
+      "entity_id": "sensor.rain_today",
+      "state": "0.0",
+      "attributes": {
+        "friendly_name": "Rain today"
+      }
+    },
+    "light.cloud": {
+      "entity_id": "light.cloud",
+      "state": "off",
+      "attributes": {
+        "brightness": null,
+        "friendly_name": "Cloud"
+      }
+    },
+    "light.kids_leds": {
+      "entity_id": "light.kids_leds",
+      "state": "on",
+      "attributes": {
+        "brightness": 128,
+        "friendly_name": "Kids leds"
+      }
+    },
+    "climate.bedroom": {
+      "entity_id": "climate.bedroom",
+      "state": "off",
+      "attributes": {
+        "hvac_modes": ["off", "auto", "cool", "dry", "fan_only", "heat"],
+        "min_temp": 16,
+        "max_temp": 30,
+        "current_temperature": 26.5,
+        "temperature": 22,
+        "friendly_name": "Bedroom"
+      }
+    },
+    "light.bathroom": {
+      "entity_id": "light.bathroom",
+      "state": "off",
+      "attributes": {
+        "brightness": null,
+        "friendly_name": "Bathroom"
+      }
+    },
+    "switch.pump": {
+      "entity_id": "switch.pump",
+      "state": "off",
+      "attributes": {
+        "friendly_name": "Pump"
+      }
+    },
+    "weather.home_hourly": {
+      "entity_id": "weather.home_hourly",
+      "state": "rainy",
+      "attributes": {
+        "temperature": 26.8,
+        "friendly_name": "Home hourly"
+      }
+    },
+    "script.announce": {
+      "entity_id": "script.announce",
+      "state": "off",
+      "attributes": {
+        "friendly_name": "Announce"
+      }
+    },
+    "climate.living": {
+      "entity_id": "climate.living",
+      "state": "dry",
+      "attributes": {
+        "hvac_modes": ["off", "heat_cool", "cool", "heat", "fan_only", "dry"],
+        "min_temp": 16,
+        "max_temp": 30,
+        "current_temperature": null,
+        "temperature": 23,
+        "friendly_name": "Living"
+      }
+    },
+    "light.kids": {
+      "entity_id": "light.kids",
+      "state": "off",
+      "attributes": {
+        "brightness": null,
+        "friendly_name": "Kids"
+      }
+    },
+    "fan.kids": {
+      "entity_id": "fan.kids",
+      "state": "off",
+      "attributes": {
+        "percentage": 40,
+        "friendly_name": "Kids"
+      }
+    },
+    "light.living": {
+      "entity_id": "light.living",
+      "state": "off",
+      "attributes": {
+        "brightness": null,
+        "friendly_name": "Living"
+      }
+    },
+    "fan.living": {
+      "entity_id": "fan.living",
+      "state": "on",
+      "attributes": {
+        "percentage": 40,
+        "friendly_name": "Living"
+      }
+    },
+    "light.play": {
+      "entity_id": "light.play",
+      "state": "on",
+      "attributes": {
+        "brightness": 51,
+        "friendly_name": "Play"
+      }
+    },
+    "fan.play": {
+      "entity_id": "fan.play",
+      "state": "off",
+      "attributes": {
+        "percentage": 20,
+        "friendly_name": "Play"
+      }
+    },
+    "light.bedroom": {
+      "entity_id": "light.bedroom",
+      "state": "off",
+      "attributes": {
+        "brightness": null,
+        "friendly_name": "Bedroom"
+      }
+    },
+    "fan.bedroom": {
+      "entity_id": "fan.bedroom",
+      "state": "off",
+      "attributes": {
+        "percentage": 0,
+        "friendly_name": "Bedroom"
+      }
+    },
+    "select.washer_state": {
+      "entity_id": "select.washer_state",
+      "state": "device_state_off",
+      "attributes": {
+        "friendly_name": "Washer state"
+      }
+    }
+  }
+}
