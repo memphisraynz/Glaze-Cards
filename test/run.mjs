@@ -131,7 +131,10 @@ const queue = [...RUNS];
 let failed = 0;
 await Promise.all(
   Array.from({ length: 4 }, async () => {
-    while (queue.length) failed += await run(queue.shift());
+    while (queue.length) {
+      const bad = await run(queue.shift());
+      failed += bad; // not `failed += await …`, which loses counts when runs overlap
+    }
   }),
 );
 fs.rmSync(tmp, { recursive: true, force: true });

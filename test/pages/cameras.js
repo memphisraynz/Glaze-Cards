@@ -133,15 +133,16 @@
       ck(
         'button places',
         X('.pp').left - k.left < 20 &&
-          k.right - X('.snd').right < 20 &&
+          k.right - X('.fs').right < 20 &&
           X('.snd').left - B().getBoundingClientRect().right == 8 &&
-          X('[data-c]').left - X('.fs').right == 8 &&
-          X('.fs').top == X('[data-c]').top,
+          X('.fs').left - X('.snd').right == 8 &&
+          X('.vc').right - X('[data-c]').right == 3 &&
+          X('[data-c]').bottom < X('.fs').top,
       );
     }
     ck(
       'icons are named',
-      [...R.querySelectorAll('.bar button:not(.live),.fs')].every((e) => e.title),
+      [...R.querySelectorAll('.bar button,.cl')].every((e) => e.title),
     );
     ck('mic untouched until pressed', gum == 0 && socks.length == 0);
     P('pointerdown');
