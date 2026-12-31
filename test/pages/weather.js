@@ -104,6 +104,17 @@
         );
         await W(700);
       };
+    if (innerWidth < 1000) {
+      op();
+      const tops = [];
+      for (let i = 0; i < 4; i++) {
+        await new Promise(requestAnimationFrame);
+        tops.push(Math.round(G().shadowRoot.querySelector('.pop').getBoundingClientRect().top));
+      }
+      ck('slides from the very bottom ' + tops, tops[0] > innerHeight - 40);
+      await W(700);
+      G().remove();
+    }
     await op();
     let g = G(),
       pp = g.shadowRoot.querySelector('.pop');

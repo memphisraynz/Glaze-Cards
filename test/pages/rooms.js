@@ -43,6 +43,17 @@
     ck('temp sent', calls.at(-1)[0] == 'climate.set_temperature');
     q(m, 'dialog').dispatchEvent(new Event('cancel', { cancelable: true }));
     ck('esc closes', !q(m, 'dialog').open);
+    k(m, '.open');
+    await W(60);
+    const pop = q(m, 'dialog .pop');
+    s[R.main.light].state = 'on';
+    s[R.main.light].last_updated = 99;
+    m.hass = h();
+    await W(60);
+    ck('an update does not cut the slide short', q(m, 'dialog .pop') === pop && pop.getAnimations().length == 1);
+    await W(600);
+    ck('and shows afterwards', q(m, 'dialog .pop') !== pop && !q(m, 'dialog .pop').getAnimations().length);
+    q(m, 'dialog').dispatchEvent(new Event('cancel', { cancelable: true }));
     k(l, '.open');
     ck('band opens in place', !!q(l, '.rm .ct') && !q(l, 'dialog').open);
     k(l, '.open');

@@ -46,6 +46,7 @@ export class RoomBase extends HomeCard {
   disconnectedCallback() {
     Skin.del(this);
     clearTimeout(this._lt);
+    clearTimeout(this._aw);
     this._ro && this._ro.disconnect();
     clearTimeout(this._t);
     clearTimeout(this._to);
@@ -89,11 +90,21 @@ export class RoomBase extends HomeCard {
     const s = this.shadowRoot,
       m = s.querySelector('.rm'),
       d = s.querySelector('dialog');
+    /* redrawing would cut the opening slide short, so updates wait for it */
+    const left = d.open && !force ? this._up - performance.now() : 0;
+    clearTimeout(this._aw);
+    if (left > 0) {
+      this._aw = setTimeout(() => this.draw(), left);
+      return;
+    }
     m.innerHTML = this.body();
     const p = this.pop();
     if (p) {
       d.innerHTML = `<div class="ph br ${innerWidth >= 1000 ? 'desk' : ''}">${p}</div>`;
-      if (!d.open) d.showModal();
+      if (!d.open) {
+        d.showModal();
+        this._up = performance.now() + 440;
+      }
     } else {
       if (d.open) d.close();
       d.innerHTML = '';

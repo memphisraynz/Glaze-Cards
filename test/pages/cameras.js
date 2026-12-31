@@ -103,6 +103,7 @@
       }
       return false;
     };
+    await W(500); // let it finish sliding up
     const box = B().getBoundingClientRect();
     ck(
       'bar on screen ' + [innerWidth, innerHeight, Math.round(box.top), Math.round(box.bottom)],
@@ -148,13 +149,25 @@
       );
     }
     if (innerHeight > 560) {
-      await W(300); // let it finish sliding up
+      await W(600); // let it finish sliding up
       const r = q('.pop').getBoundingClientRect();
       ck(
         'a sheet, clear of the top ' + [r.top, r.bottom].map(Math.round),
         r.top >= (innerWidth < 900 ? 56 : 28) && r.bottom <= innerHeight && q('header').offsetHeight > 0,
       );
       q('.veil').click();
+      await W(80);
+      if (innerWidth < 900) {
+        R.querySelector('.cam').click();
+        const tops = [];
+        for (let i = 0; i < 4; i++) {
+          await new Promise(requestAnimationFrame);
+          tops.push(Math.round(q('.pop').getBoundingClientRect().top));
+        }
+        ck('slides from the very bottom ' + tops, tops[0] > innerHeight - 40);
+        await W(600);
+        q('.veil').click();
+      }
       ck('tap outside closes', !R.querySelector('dialog').open);
       await W(80);
       await open();
