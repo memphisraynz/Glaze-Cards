@@ -123,6 +123,12 @@
         }),
     );
     ck('says who was last ' + q('.ft2 .s').textContent, /^Person, 10 min ago$/.test(q('.ft2 .s').textContent));
+    ck(
+      'name once, one slim row',
+      innerHeight <= 560
+        ? q('.vc h2').offsetHeight > 0 && !q('header').offsetHeight
+        : q('header h2').textContent == 'Front Door' && !q('.vc h2').offsetHeight && q('.bar').offsetHeight == 52,
+    );
     q('.snd').click();
     ck('sound on', !vid().muted && q('.snd').getAttribute('aria-pressed') == 'true');
     q('.snd').click();
@@ -130,13 +136,13 @@
     {
       const cl = innerHeight <= 560 ? '.cl' : 'header [data-c]',
         X = (s) => q(s).getBoundingClientRect(),
-        k = X('.ft2');
+        k = X('.bar');
       ck(
         'button places',
         X('.pp').left - k.left < 20 &&
           k.right - X('.fs').right < 20 &&
-          X('.snd').left - B().getBoundingClientRect().right == 8 &&
-          X('.fs').left - X('.snd').right == 8 &&
+          X('.snd').left - B().getBoundingClientRect().right == 4 &&
+          X('.fs').left - X('.snd').right == 4 &&
           X(cl).bottom < X('.fs').top &&
           X(cl).width > 0,
       );
@@ -178,6 +184,7 @@
     ck('tap again off', txt() == 'Hold to talk' && !live[0].enabled);
     B().click();
     ck('keyboard', txt() == 'Microphone is on');
+    const X2 = (s) => q(s).getBoundingClientRect();
     q('.side .ev').click();
     await W(80);
     ck('opening a clip stops the mic', live[0].readyState == 'ended' && q('.tb').hidden && socks[0].readyState == 3);
@@ -185,8 +192,10 @@
       'clip controls',
       !q('.scr').hidden &&
         !q('.live').hidden &&
-        q('.vc h2').textContent == 'Person' &&
-        q('.tag').textContent == 'Recording' &&
+        /^Person, (today|yesterday) /.test(q('.tag').textContent) &&
+        q('header h2').textContent == 'Front Door' &&
+        X2('.scr').width > 150 &&
+        X2('.live').left > X2('.tag').right &&
         vid() == null &&
         !!q('ha-hls-player'),
     );
@@ -232,7 +241,7 @@
         (await u(() => re.test(sub()))) &&
           txt() == 'Hold to talk' &&
           re.test(q('.ft2 .s').textContent) &&
-          q('.ft2 .s').scrollWidth <= q('.ft2 .s').clientWidth + 1,
+          q('.ft2 .s').getBoundingClientRect().height <= 36,
       );
       P('pointerup');
       ck(m + ' stays off', txt() == 'Hold to talk');

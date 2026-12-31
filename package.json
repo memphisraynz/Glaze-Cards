@@ -1,6 +1,6 @@
 {
   "name": "glaze-cards",
-  "version": "0.1.0-beta.4",
+  "version": "0.1.0-beta.5",
   "private": true,
   "type": "module",
   "description": "Colourful dashboard cards for Home Assistant: rooms, cameras, people and weather",

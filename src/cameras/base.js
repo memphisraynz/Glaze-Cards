@@ -76,7 +76,7 @@ export class CamBase extends HTMLElement {
     return el;
   }
   view(cam, ev) {
-    this.d.innerHTML = `<div class="ph br cm"><div class="veil in" data-c="1"></div><div class="pop sheet in"><div class="gr"></div><header><h2>Camera</h2><button class="ib" data-c="1" aria-label="Close" title="Close">${ic('chevron-down')}</button></header><div class="main"><section class="vc ${cam.color}"><div class="vid"><div class="pl"></div><span class="tag"><i></i><span></span></span><button class="xf" aria-label="Leave full screen">${ic('fullscreen-exit')}</button></div><div class="ft2"><div style="flex:1;min-width:0"><h2></h2><span class="s"></span></div><button class="live" hidden>Live</button></div><div class="bar"><button class="pp"></button><div class="scr" hidden><input type="range" min="0" max="1" step="any" value="0" aria-label="Position in the clip"><span class="tm"></span></div><span class="sp"></span><div class="tb" hidden></div><button class="snd"></button><button class="fs" aria-label="Full screen" title="Full screen">${ic('fullscreen')}</button></div><button class="cl" data-c="1" aria-label="Close" title="Close">${ic('close')}</button></section><div class="side"></div></div></div></div>`;
+    this.d.innerHTML = `<div class="ph br cm"><div class="veil in" data-c="1"></div><div class="pop sheet in"><div class="gr"></div><header><h2></h2><button class="ib" data-c="1" aria-label="Close" title="Close">${ic('chevron-down')}</button></header><div class="main"><section class="vc ${cam.color}"><div class="vid"><div class="pl"></div><span class="tag"><i></i><span></span></span><button class="live" hidden>Live</button><button class="xf" aria-label="Leave full screen">${ic('fullscreen-exit')}</button></div><div class="bar"><button class="pp"></button><div class="scr" hidden><input type="range" min="0" max="1" step="any" value="0" aria-label="Position in the clip"><span class="tm"></span></div><div class="ft2"><h2></h2><span class="s"></span></div><div class="tb" hidden></div><button class="snd"></button><button class="fs" aria-label="Full screen" title="Full screen">${ic('fullscreen')}</button></div><button class="cl" data-c="1" aria-label="Close" title="Close">${ic('close')}</button></section><div class="side"></div></div></div></div>`;
     const q = (s) => this.d.querySelector(s),
       v = (this.v = { cam }),
       box = q('.vid'),
@@ -211,24 +211,35 @@ export class CamBase extends HTMLElement {
         if (e.textContent != t) e.textContent = t;
       },
       d = ev && dayOf(h, ev.start_time);
-    put(q('.vc h2'), ev ? what(ev) : nm(h, v.cam));
+    for (const e of this.d.querySelectorAll('h2')) put(e, nm(h, v.cam));
+    /* a clip is described on the picture, so its slider gets the whole row */
     put(
       q('.ft2 .s'),
-      !ev && v.talk?.say
-        ? v.talk.say
-        : v.bad
-          ? 'Clip no longer available'
-          : ev
-            ? nm(h, v.cam) + ', ' + (d.length > 9 ? d : d.toLowerCase()) + ' ' + clock(h, ev.start_time)
-            : this.hot && v.cam === this.cam
-              ? 'Someone’s there now'
-              : l?.length
-                ? what(l[0]) + ', ' + ago(h, l[0].start_time)
-                : l
-                  ? 'Nothing recorded'
-                  : ' ',
+      ev
+        ? ''
+        : v.talk?.say
+          ? v.talk.say
+          : this.hot && v.cam === this.cam
+            ? 'Someone’s there now'
+            : l?.length
+              ? what(l[0]) + ', ' + ago(h, l[0].start_time)
+              : l
+                ? 'Nothing recorded'
+                : ' ',
     );
-    put(q('.tag span'), ev ? 'Recording' : off ? 'Offline' : v.hold ? 'Paused' : 'Live');
+    put(
+      q('.tag span'),
+      v.bad
+        ? 'Clip no longer available'
+        : ev
+          ? what(ev) + ', ' + (d.length > 9 ? d : d.toLowerCase()) + ' ' + clock(h, ev.start_time)
+          : off
+            ? 'Offline'
+            : v.hold
+              ? 'Paused'
+              : 'Live',
+    );
+    q('.vc').classList.toggle('clip', !!ev);
     q('.tag').classList.toggle('off', !!ev || off || !!v.hold);
   }
   async play(ev) {

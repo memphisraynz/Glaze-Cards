@@ -174,6 +174,16 @@
       ck('stays open', Q(w, '.wt').length == 1);
       Q(w, '[data-w]')[0].click();
       ck('closes', !Q(w, '.wt').length);
+      for (const i of [0, 1, 2]) {
+        Q(w, '[data-w]')[i].click();
+        const t = Q(w, '.wn').map((n) => n.getBoundingClientRect()),
+          rest = t.filter((_, j) => j != i);
+        ck(
+          `opening warning ${i + 1} puts the others below, side by side`,
+          rest.every((x) => x.top >= t[i].bottom) && rest[0].top == rest[1].top,
+        );
+        Q(w, '[data-w]')[i].click();
+      }
       set([W5[0]]);
       ck('marine only: card, no badge', names().length == 1 && bg.hidden && !w.hidden);
       set([W5[3], W5[4]]);
