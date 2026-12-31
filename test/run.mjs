@@ -101,15 +101,21 @@ async function run([page, width, height, hash = '']) {
         errors.push(d.params.exceptionDetails.exception?.description?.slice(0, 300));
     };
     const send = (method, params = {}) =>
-      new Promise((r) => {
-        waiting[++id] = r;
-        ws.send(JSON.stringify({ id, method, params }));
+      new Promise((r, fail) => {
+        // Chrome can drop a reply while a page loads; without a limit the run would wait forever
+        const n = ++id,
+          t = setTimeout(() => fail(new Error(`no reply to ${method}`)), 10000);
+        waiting[n] = (x) => {
+          clearTimeout(t);
+          r(x);
+        };
+        ws.send(JSON.stringify({ id: n, method, params }));
       });
     await send('Runtime.enable');
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
     await send('Page.navigate', { url: `${url(`${tmp}/${page}.html`)}${hash}` });
     for (let i = 0; i < 220 && !title.startsWith('T:'); i++, await sleep(200))
-      title = (await send('Runtime.evaluate', { expression: 'document.title' })).result?.value || '';
+      title = (await send('Runtime.evaluate', { expression: 'document.title' }).catch(() => ({}))).result?.value || '';
     ws.close();
   } catch (e) {
     errors.push(String(e));

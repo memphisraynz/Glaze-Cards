@@ -143,6 +143,54 @@
     ck('back/escape closes', !G());
     window.dispatchEvent(new CustomEvent('ll-custom', { detail: { other: 1 } }));
     ck('ignores others', !G());
+    {
+      const w = mk('glaze-warnings-card', { entity: 'sensor.home_warnings' }, c1),
+        bg = mk('glaze-warning-badge', { entity: 'sensor.home_warnings', weather: 'weather.home_hourly' }, c1),
+        names = () => Q(w, '.wn b').map((n) => n.textContent),
+        set = (l) => {
+          H.states = { ...D.s, 'sensor.home_warnings': { state: '1', attributes: l ? { warnings: l } : {} } };
+          w.hass = bg.hass = H;
+        },
+        W5 = D.s['sensor.home_warnings'].attributes.warnings;
+      await W(50);
+      ck('warnings ' + names(), names().join() == 'Heatwave warning,Severe thunderstorm warning,Marine wind warning');
+      ck('level ' + Q(w, '.s')[0].textContent, Q(w, '.s')[0].textContent == 'Severe, issued 2 hr ago');
+      ck('phenomena', Q(w, '.s')[1].textContent.startsWith('Damaging winds and heavy rainfall, issued'));
+      ck(
+        'badge ' + Q(bg, 'button > span')[0].textContent,
+        Q(bg, 'button > span')[0].textContent == 'Heatwave +1' && !bg.hidden,
+      );
+      Q(w, '[data-w]')[0].click();
+      ck('opens', /Sampleton/.test(Q(w, '.wt')[0].textContent) && !Q(w, '.wt b').length);
+      ck('advice link', Q(w, '.wt a')[0].href == 'https://example.com/heat');
+      w.k = null;
+      w.draw();
+      ck('stays open', Q(w, '.wt').length == 1);
+      Q(w, '[data-w]')[0].click();
+      ck('closes', !Q(w, '.wt').length);
+      set([W5[0]]);
+      ck('marine only: card, no badge', names().length == 1 && bg.hidden && !w.hidden);
+      set([W5[3], W5[4]]);
+      ck('cancelled and expired hidden', w.hidden && bg.hidden && !w.offsetHeight && !bg.offsetHeight);
+      set(null);
+      ck('sensor offline hidden', w.hidden && bg.hidden);
+      bg.preview = true;
+      ck('visible while editing', !bg.hidden && Q(bg, 'button > span')[0].textContent == 'No warnings');
+      bg.preview = false;
+      set(W5);
+      ck('comes back', !w.hidden && !bg.hidden);
+      bg.b.click();
+      await W(500);
+      g = G();
+      ck(
+        'badge opens popup with warnings',
+        Q(K('glaze-warnings-card'), '.wn').length == 3 && K('.l').firstChild.localName == 'glaze-warnings-card',
+      );
+      ck('warnings fit', pp && K('.pop').scrollWidth <= K('.pop').clientWidth);
+      K('button[data-x]').click();
+      w.remove();
+      bg.remove();
+    }
     fail.daily = 1;
     const z = mk('glaze-days-card', { entity: 'weather.home' }, c2);
     await W(30);

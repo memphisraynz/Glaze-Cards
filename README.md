@@ -34,6 +34,8 @@ Every card can be set up in the visual editor. They are designed for **Sections*
 | `custom:glaze-weather-card` | The weather now |
 | `custom:glaze-hours-card` | Hourly forecast |
 | `custom:glaze-days-card` | Daily forecast |
+| `custom:glaze-warnings-card` | Current weather warnings. Tap one to read it |
+| `custom:glaze-warning-badge` | A badge that appears only while a warning is current |
 | `custom:glaze-more-badge` | A badge that opens the gate, pump and announcements |
 
 Past visits, recognised people and talk need the [Frigate integration](https://github.com/blakeblackshear/frigate-hass-integration). Talk also needs https and a camera with a speaker.
@@ -61,6 +63,18 @@ tap_action:
   glaze_weather:
     entity: weather.home_hourly
     daily: weather.home
+    warnings: sensor.home_warnings # optional
+```
+
+### Weather warnings
+
+The warnings card and badge read the warnings sensor of the [Bureau of Meteorology integration](https://github.com/bremor/bureau_of_meteorology) (Australia). Cancelled and expired warnings are left out. The badge ignores marine warnings unless you set `marine: true`.
+
+```yaml
+type: custom:glaze-warning-badge
+entity: sensor.home_warnings
+weather: weather.home_hourly
+daily: weather.home
 ```
 
 ### Page colours

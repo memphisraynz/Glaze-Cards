@@ -17,6 +17,7 @@ export class WxPop extends HTMLElement {
       s = this.shadowRoot;
     s.innerHTML = `<style>${BASE_CSS}${WPCSS}</style><dialog aria-label="Weather"><div class="ph br"><div class="veil in" data-x="1"></div><div class="pop wxp in"><div class="gr"></div><header><h2>Weather</h2><button class="ib" data-x="1" aria-label="Close">${ic('chevron-down')}</button></header><div class="wxg"><div class="l"></div><div class="r"></div></div></div></div></dialog>`;
     this.cards = [
+      ['glaze-warnings-card', { entity: c.warnings }, '.l', 'warn'],
       ['glaze-weather-card', { entity: c.entity, daily: c.daily, color: c.color || 'sky' }, '.l', 'now'],
       ['glaze-hours-card', { entity: c.entity }, '.l', 'hours'],
       ['glaze-days-card', { entity: c.daily }, '.r', 'days'],
