@@ -49,8 +49,8 @@ export class WxWarnings extends Wx {
         ? `<div class="wns">${l
             .map((w) => {
               const o = this.open.has(w.id),
-                s = [w.level, w.issued ? 'issued ' + ago(h, w.issued) : ''].filter(Boolean).join(', ');
-              return `<section class="wn ${w.marine ? 'sea' : 'teal'}"><button data-w="${esc(w.id)}" aria-expanded="${o}">${ic(w.icon)}<span><b>${esc(w.name)}</b><span class="s">${esc(s[0]?.toUpperCase() + s.slice(1))}</span></span>${ic(o ? 'chevron-up' : 'chevron-down')}</button>${o ? `<div class="wt">${w.text.map((t) => `<p>${link(t)}</p>`).join('')}${w.url ? `<p><a href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">Full warning</a></p>` : ''}</div>` : ''}</section>`;
+                s = [w.level, w.issued ? (o ? 'issued ' : '') + ago(h, w.issued) : ''].filter(Boolean).join(', ');
+              return `<section class="wn ${o ? 'op ' : ''}${w.marine ? 'sea' : 'teal'}"><button data-w="${esc(w.id)}" aria-expanded="${o}" aria-label="${esc(`${w.name}, ${s}`)}">${ic(w.icon)}<span><b>${esc(o ? w.name : w.name.replace(/ warning$/i, ''))}</b><span class="s">${esc(s[0]?.toUpperCase() + s.slice(1))}</span></span>${o ? ic('chevron-up') : ''}</button>${o ? `<div class="wt">${w.text.map((t) => `<p>${link(t)}</p>`).join('')}${w.url ? `<p><a href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">Full warning</a></p>` : ''}</div>` : ''}</section>`;
             })
             .join('')}</div>`
         : '<div class="pan"><div class="msg">No warnings right now.</div></div>',

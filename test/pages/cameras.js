@@ -128,7 +128,8 @@
     q('.snd').click();
     ck('sound off', vid().muted && q('.snd').getAttribute('aria-pressed') == 'false');
     {
-      const X = (s) => q(s).getBoundingClientRect(),
+      const cl = innerHeight <= 560 ? '.cl' : 'header [data-c]',
+        X = (s) => q(s).getBoundingClientRect(),
         k = X('.ft2');
       ck(
         'button places',
@@ -136,9 +137,21 @@
           k.right - X('.fs').right < 20 &&
           X('.snd').left - B().getBoundingClientRect().right == 8 &&
           X('.fs').left - X('.snd').right == 8 &&
-          X('.vc').right - X('[data-c]').right == 3 &&
-          X('[data-c]').bottom < X('.fs').top,
+          X(cl).bottom < X('.fs').top &&
+          X(cl).width > 0,
       );
+    }
+    if (innerHeight > 560) {
+      await W(300); // let it finish sliding up
+      const r = q('.pop').getBoundingClientRect();
+      ck(
+        'a sheet, clear of the top ' + [r.top, r.bottom].map(Math.round),
+        r.top >= (innerWidth < 900 ? 56 : 28) && r.bottom <= innerHeight && q('header').offsetHeight > 0,
+      );
+      q('.veil').click();
+      ck('tap outside closes', !R.querySelector('dialog').open);
+      await W(80);
+      await open();
     }
     ck(
       'icons are named',
@@ -172,7 +185,7 @@
       'clip controls',
       !q('.scr').hidden &&
         !q('.live').hidden &&
-        q('h2').textContent == 'Person' &&
+        q('.vc h2').textContent == 'Person' &&
         q('.tag').textContent == 'Recording' &&
         vid() == null &&
         !!q('ha-hls-player'),
@@ -185,7 +198,7 @@
     await W(100);
     ck(
       'back for live',
-      !q('.tb').hidden && q('.scr').hidden && q('.live').hidden && q('h2').textContent == 'Front Door' && !!vid(),
+      !q('.tb').hidden && q('.scr').hidden && q('.live').hidden && q('.vc h2').textContent == 'Front Door' && !!vid(),
     );
     P('pointerdown');
     await u(() => txt() == 'Talking');

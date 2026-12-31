@@ -76,12 +76,12 @@ export class CamBase extends HTMLElement {
     return el;
   }
   view(cam, ev) {
-    this.d.innerHTML = `<div class="ph br cm main"><section class="vc ${cam.color}"><div class="vid"><div class="pl"></div><span class="tag"><i></i><span></span></span><button class="xf" aria-label="Leave full screen">${ic('fullscreen-exit')}</button></div><div class="ft2"><div style="flex:1;min-width:0"><h2></h2><span class="s"></span></div><button class="live" hidden>Live</button></div><div class="bar"><button class="pp"></button><div class="scr" hidden><input type="range" min="0" max="1" step="any" value="0" aria-label="Position in the clip"><span class="tm"></span></div><span class="sp"></span><div class="tb" hidden></div><button class="snd"></button><button class="fs" aria-label="Full screen" title="Full screen">${ic('fullscreen')}</button></div><button class="cl" data-c="1" aria-label="Close" title="Close">${ic('close')}</button></section><div class="side"></div></div>`;
+    this.d.innerHTML = `<div class="ph br cm"><div class="veil in" data-c="1"></div><div class="pop sheet in"><div class="gr"></div><header><h2>Camera</h2><button class="ib" data-c="1" aria-label="Close" title="Close">${ic('chevron-down')}</button></header><div class="main"><section class="vc ${cam.color}"><div class="vid"><div class="pl"></div><span class="tag"><i></i><span></span></span><button class="xf" aria-label="Leave full screen">${ic('fullscreen-exit')}</button></div><div class="ft2"><div style="flex:1;min-width:0"><h2></h2><span class="s"></span></div><button class="live" hidden>Live</button></div><div class="bar"><button class="pp"></button><div class="scr" hidden><input type="range" min="0" max="1" step="any" value="0" aria-label="Position in the clip"><span class="tm"></span></div><span class="sp"></span><div class="tb" hidden></div><button class="snd"></button><button class="fs" aria-label="Full screen" title="Full screen">${ic('fullscreen')}</button></div><button class="cl" data-c="1" aria-label="Close" title="Close">${ic('close')}</button></section><div class="side"></div></div></div></div>`;
     const q = (s) => this.d.querySelector(s),
       v = (this.v = { cam }),
       box = q('.vid'),
       rg = q('.scr input');
-    q('[data-c]').onclick = () => this.d.close();
+    for (const b of this.d.querySelectorAll('[data-c]')) b.onclick = () => this.d.close();
     q('.live').onclick = () => this.play(null);
     q('.snd').onclick = () => this.sound(!v.snd);
     q('.fs').onclick = async () => {
@@ -211,7 +211,7 @@ export class CamBase extends HTMLElement {
         if (e.textContent != t) e.textContent = t;
       },
       d = ev && dayOf(h, ev.start_time);
-    put(q('h2'), ev ? what(ev) : nm(h, v.cam));
+    put(q('.vc h2'), ev ? what(ev) : nm(h, v.cam));
     put(
       q('.ft2 .s'),
       !ev && v.talk?.say

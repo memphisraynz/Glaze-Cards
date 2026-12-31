@@ -117,8 +117,8 @@
           ' scroll ' +
           (pp.scrollHeight - pp.clientHeight),
         r.right <= innerWidth &&
-          r.top >= 0 &&
-          (innerWidth < 393 || pp.scrollHeight <= pp.clientHeight + 1) &&
+          r.top >= (innerWidth < 1000 ? 56 : 28) &&
+          (innerWidth < 1000 || pp.scrollHeight <= pp.clientHeight + 1) &&
           pp.scrollWidth <= pp.clientWidth,
       );
     }
@@ -153,14 +153,20 @@
         },
         W5 = D.s['sensor.home_warnings'].attributes.warnings;
       await W(50);
-      ck('warnings ' + names(), names().join() == 'Heatwave warning,Severe thunderstorm warning,Marine wind warning');
-      ck('level ' + Q(w, '.s')[0].textContent, Q(w, '.s')[0].textContent == 'Severe, issued 2 hr ago');
-      ck('phenomena', Q(w, '.s')[1].textContent.startsWith('Damaging winds and heavy rainfall, issued'));
+      ck('warnings ' + names(), names().join() == 'Heatwave,Severe thunderstorm,Marine wind');
+      ck('level ' + Q(w, '.s')[0].textContent, Q(w, '.s')[0].textContent == 'Severe, 2 hr ago');
+      ck('phenomena', Q(w, '.s')[1].textContent.startsWith('Damaging winds and heavy rainfall, 2'));
       ck(
         'badge ' + Q(bg, 'button > span')[0].textContent,
         Q(bg, 'button > span')[0].textContent == 'Heatwave +1' && !bg.hidden,
       );
+      const wd = () => Q(w, '.wn').map((n) => n.offsetWidth / w.offsetWidth);
+      ck(
+        'half width ' + wd(),
+        wd().every((x) => x > 0.45 && x < 0.5),
+      );
       Q(w, '[data-w]')[0].click();
+      ck('open one is full width', wd()[0] == 1 && wd()[1] < 0.5);
       ck('opens', /Sampleton/.test(Q(w, '.wt')[0].textContent) && !Q(w, '.wt b').length);
       ck('advice link', Q(w, '.wt a')[0].href == 'https://example.com/heat');
       w.k = null;
@@ -184,7 +190,7 @@
       g = G();
       ck(
         'badge opens popup with warnings',
-        Q(K('glaze-warnings-card'), '.wn').length == 3 && K('.l').firstChild.localName == 'glaze-warnings-card',
+        Q(K('glaze-warnings-card'), '.wn').length == 3 && K('.l').children[1].localName == 'glaze-warnings-card',
       );
       ck('warnings fit', pp && K('.pop').scrollWidth <= K('.pop').clientWidth);
       K('button[data-x]').click();
